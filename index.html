@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#00a85a"><meta name="description" content="Pencatatan laporan visit GoPay Speaker">
+<link rel="manifest" href="manifest.webmanifest"><title>GoPay Sales Report</title>
+<style>
+:root{--g:#00a85a;--ink:#15221b;--muted:#68776e;--line:#e3eae5;--bg:#f4f7f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Arial,sans-serif}
+header{background:linear-gradient(130deg,#00a85a,#087746);color:#fff;padding:22px 18px 27px;border-radius:0 0 23px 23px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:43px;height:43px;border-radius:14px;background:#ffffff26;display:grid;place-items:center;font-weight:900}
+h1{font-size:19px;margin:0}header p{font-size:12px;margin:4px 0 0;opacity:.9}
+main{max-width:700px;margin:auto;padding:15px 13px 45px}.tabs{display:flex;gap:8px;margin-bottom:14px}.tab{flex:1;border:0;border-radius:12px;padding:12px;background:#e3eee7;color:#24543b;font-weight:750}.tab.on{background:#fff;box-shadow:0 2px 9px #0000000c;color:#087746}
+.page{display:none}.page.on{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:13px}
+h2{font-size:16px;margin:0 0 5px}.hint{font-size:12px;color:var(--muted);margin:0 0 14px}
+label{display:block;font-size:12px;font-weight:750;margin:13px 0 6px;color:#425248}
+input,textarea{width:100%;padding:12px;border:1px solid #d9e3dc;border-radius:11px;background:#fff;font:inherit;font-size:14px;outline:none}
+textarea{min-height:78px;resize:vertical}input:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px #00a85a17}
+.photoarea{border:1.5px dashed #b9c9bf;border-radius:13px;padding:13px;background:#f9fcfa}.photoarea input{border:0;padding:5px 0}.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.thumb{width:72px;height:72px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+.primary{border:0;border-radius:12px;background:var(--g);color:#fff;font-weight:800;padding:14px;width:100%;margin-top:15px}
+.secondary{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 11px;font-weight:700;color:#24543b}.danger{color:#c43c36}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:13px}.stat{padding:12px;background:#f7faf8;border:1px solid var(--line);border-radius:12px}.stat b{display:block;color:#087746;font-size:23px}.stat span{font-size:11px;color:var(--muted)}
+.item{border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:10px}.itemtop{display:flex;justify-content:space-between;gap:8px}.item h3{font-size:14px;margin:0 0 4px}.meta{font-size:11px;color:var(--muted)}.tag{font-size:10px;font-weight:800;padding:5px 8px;border-radius:30px;background:#e8f5ed;color:#087746;height:max-content}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:12px}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:23px 5px}.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
+#toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173b2a;color:white;border-radius:11px;padding:11px 15px;font-size:12px;max-width:90%;z-index:4}
+@media(min-width:580px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header><div class="brand"><div class="mark">GS</div><div><h1>GoPay Sales Report</h1><p>Laporan visit & prospek GoPay Speaker</p></div></div></header>
+<main>
+<div class="tabs"><button class="tab on" data-page="entry">Buat Laporan</button><button class="tab" data-page="records">Riwayat & Rekap</button></div>
+<section class="page on" id="entry">
+<div class="card">
+<h2>Input laporan merchant</h2><p class="hint">Hanya Nama Merchant yang wajib diisi. Kolom lainnya opsional.</p>
+<form id="form">
+<label for="merchant">Nama Merchant *</label><input id="merchant" required maxlength="120" placeholder="Nama merchant">
+<label for="owner">Nama Owner</label><input id="owner" maxlength="100" placeholder="Nama owner (opsional)">
+<label for="phone">Nomor HP</label><input id="phone" type="tel" inputmode="tel" maxlength="30" placeholder="Nomor HP (opsional)">
+<label for="status">Status</label><input id="status" maxlength="100" placeholder="Contoh: Reject / Cold / Follow Up">
+<label for="reason">Alasan</label><textarea id="reason" maxlength="1200" placeholder="Tulis alasan atau catatan visit (opsional)"></textarea>
+<label for="photos">Foto dokumentasi</label><div class="photoarea"><input id="photos" type="file" accept="image/*" multiple><div class="meta">Bisa pilih beberapa foto dari kamera atau galeri.</div><div class="thumbs" id="thumbs"></div></div>
+<button class="primary" type="submit">Simpan Laporan</button>
+</form>
+<p class="note">Laporan dan foto disimpan di perangkat ini saja. Saat dibagikan, format teks mengikuti kolom yang diisi.</p>
+</div></section>
+<section class="page" id="records">
+<div class="card"><h2>Rekap laporan</h2><div class="stats" id="stats"></div><div class="actions"><button class="secondary" id="csv">Ekspor CSV</button><button class="secondary" id="shareSummary">Bagikan Rekap</button></div></div>
+<div class="card"><div class="itemtop"><div><h2>Riwayat laporan</h2><div class="meta">Tersimpan lokal di HP ini</div></div><button class="secondary danger" id="clear">Hapus Semua</button></div><div id="list"></div></div>
+</section></main><div id="toast"></div>
+<script>
+const DB='gopay-report-local-v1',TABLE='reports';let picked=[];
+const el=id=>document.getElementById(id);
+function notify(t){let x=el('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2700)}
+function openDB(){return new Promise((ok,no)=>{let q=indexedDB.open(DB,1);q.onupgradeneeded=()=>q.result.createObjectStore(TABLE,{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+async function all(){let d=await openDB();return new Promise((ok,no)=>{let q=d.transaction(TABLE).objectStore(TABLE).getAll();q.onsuccess=()=>ok(q.result.sort((a,b)=>b.date-a.date));q.onerror=()=>no(q.error)})}
+async function save(v){let d=await openDB();return new Promise((ok,no)=>{let t=d.transaction(TABLE,'readwrite');t.objectStore(TABLE).put(v);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
+async function remove(id){let d=await openDB();return new Promise(ok=>{let t=d.transaction(TABLE,'readwrite');t.objectStore(TABLE).delete(id);t.oncomplete=ok})}
+async function clearDB(){let d=await openDB();return new Promise(ok=>{let t=d.transaction(TABLE,'readwrite');t.objectStore(TABLE).clear();t.oncomplete=ok})}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function date(v){return new Date(v).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}
+function message(r){return ['Nama Merchant : '+r.merchant,'Nama Owner : '+(r.owner||''),'Nomor HP : '+(r.phone||''),'Status : '+(r.status||''),'Alasan : '+(r.reason||'')].join('\\n')}
+el('photos').addEventListener('change',e=>{picked=Array.from(e.target.files||[]);el('thumbs').innerHTML='';picked.forEach(f=>{let im=document.createElement('img');im.className='thumb';im.src=URL.createObjectURL(f);el('thumbs').append(im)})});
+el('form').addEventListener('submit',async e=>{e.preventDefault();let merchant=el('merchant').value.trim();if(!merchant)return;let r={id:crypto.randomUUID(),date:Date.now(),merchant,owner:el('owner').value.trim(),phone:el('phone').value.trim(),status:el('status').value.trim(),reason:el('reason').value.trim(),photos:picked.map(f=>({name:f.name,type:f.type,blob:f}))};try{await save(r);el('form').reset();picked=[];el('thumbs').innerHTML='';notify('Laporan tersimpan di HP.');render()}catch(e){notify('Penyimpanan gagal. Coba kurangi jumlah atau ukuran foto.')}});
+async function share(id){let r=(await all()).find(x=>x.id===id);if(!r)return;let fs=(r.photos||[]).map((p,i)=>new File([p.blob],p.name||`foto-${i+1}.jpg`,{type:p.type||'image/jpeg'}));try{let data={title:'Laporan GoPay Speaker',text:message(r)};if(fs.length&&navigator.canShare&&navigator.canShare({files:fs}))data.files=fs;if(navigator.share){await navigator.share(data)}else{await navigator.clipboard.writeText(message(r));notify('Teks disalin. Buka WhatsApp dan tempel pesannya.')}}catch(e){if(e.name!=='AbortError')notify('Gagal membuka menu berbagi. Coba Chrome Android.')}}window.share=share;
+async function render(){let rs=await all();let stats=[['Total Laporan',rs.length],['Installed',rs.filter(r=>/install/i.test(r.status)).length],['Follow Up',rs.filter(r=>/follow|interested|prospek/i.test(r.status)).length],['Reject / Cold',rs.filter(r=>/reject|cold|tidak|belum/i.test(r.status)).length]];el('stats').innerHTML=stats.map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');el('list').innerHTML=rs.length?rs.map(r=>`<div class="item"><div class="itemtop"><div><h3>${esc(r.merchant)}</h3><div class="meta">${date(r.date)} · ${(r.photos||[]).length} foto</div></div>${r.status?`<span class="tag">${esc(r.status)}</span>`:''}</div><div class="meta" style="margin-top:7px">${esc([r.owner,r.phone,r.reason].filter(Boolean).join(' · ')||'Tidak ada detail tambahan')}</div><div class="actions"><button class="secondary" onclick="share('${r.id}')">Bagikan</button><button class="secondary danger" onclick="deleteOne('${r.id}')">Hapus</button></div></div>`).join(''):'<div class="empty">Belum ada laporan. Buat laporan pertama di tab Buat Laporan.</div>'}
+window.deleteOne=async id=>{if(confirm('Hapus laporan ini?')){await remove(id);render();notify('Laporan dihapus.')}};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.page').forEach(x=>x.classList.remove('on'));b.classList.add('on');el(b.dataset.page).classList.add('on');render()});
+el('clear').onclick=async()=>{if(confirm('Hapus semua laporan dan foto yang tersimpan di aplikasi ini?')){await clearDB();render();notify('Semua laporan dihapus.')}};
+el('csv').onclick=async()=>{let rs=await all(),rows=[['Tanggal','Nama Merchant','Nama Owner','Nomor HP','Status','Alasan','Jumlah Foto'],...rs.map(r=>[date(r.date),r.merchant,r.owner,r.phone,r.status,r.reason,(r.photos||[]).length])];let csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='rekap-gopay-sales.csv';a.click();URL.revokeObjectURL(a.href)};
+el('shareSummary').onclick=async()=>{let rs=await all();let txt='REKAP LAPORAN GOPAY SPEAKER\\nTotal laporan: '+rs.length+'\\nInstalled: '+rs.filter(r=>/install/i.test(r.status)).length+'\\nFollow Up: '+rs.filter(r=>/follow|interested|prospek/i.test(r.status)).length+'\\nReject/Cold: '+rs.filter(r=>/reject|cold|tidak|belum/i.test(r.status)).length;try{if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard.writeText(txt);notify('Rekap disalin.')}}catch(e){}};
+render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

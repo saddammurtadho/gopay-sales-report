@@ -1,0 +1,15 @@
+GOPAY SALES REPORT - PWA
+
+Isi folder:
+- index.html
+- manifest.webmanifest
+- sw.js
+- icon-192.png
+- icon-512.png
+
+Publikasikan seluruh isi folder ke root repository GitHub Pages (bukan file ZIP dan jangan masukkan ke subfolder).
+Atur Settings > Pages > Deploy from a branch > main > /(root) > Save.
+Tunggu deployment selesai, lalu buka URL Pages di Chrome Android dan pilih Install app / Tambahkan ke layar utama.
+
+Data laporan dan foto tersimpan lokal di browser perangkat (IndexedDB). Tidak dikirim ke GitHub atau server. Ekspor CSV secara berkala sebagai cadangan. Menghapus data situs/browser dapat menghapus riwayat lokal.
+WhatsApp tetap meminta pengguna memilih grup dan menekan tombol Kirim.
